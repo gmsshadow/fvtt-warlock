@@ -8,14 +8,93 @@
       "discord": "gmsshadow"
     }
   ],
-  "version": "2.5.14",
+  "version": "2.5.15",
   "compatibility": {
     "minimum": 14,
     "verified": 14.36
   },
+  "documentTypes": {
+    "Actor": {
+      "Character": {
+        "htmlFields": [
+          "biography.description",
+          "biography.notes",
+          "biography.talent.description"
+        ]
+      },
+      "Monster": {
+        "htmlFields": [
+          "biography.description"
+        ]
+      },
+      "Vehicle": {
+        "htmlFields": [
+          "biography.description",
+          "biography.notes"
+        ]
+      }
+    },
+    "Item": {
+      "Ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Armour": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Career": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Contact": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Cyberdeck": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Cyberware": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Glyph": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Program": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Spell": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "Weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
   "url": "https://github.com/gmsshadow/fvtt-warlock/tree/main/src",
   "manifest": "https://raw.githubusercontent.com/gmsshadow/fvtt-warlock/refs/heads/main/src/system.json",
-  "download": "https://github.com/gmsshadow/fvtt-warlock/raw/refs/heads/main/package/warlock-v2.5.14.zip",
+  "download": "https://github.com/gmsshadow/fvtt-warlock/raw/refs/heads/main/package/warlock-v2.5.15.zip",
   "esmodules": [
     "module/warlock.mjs"
   ],

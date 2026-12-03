@@ -1,3 +1,4 @@
+import { registerDataModels } from "./data/_module.mjs";
 import { WarlockActor } from "./document/warlock-actor.mjs";
 import { WarlockItem } from "./document/warlock-item.mjs";
 
@@ -70,6 +71,7 @@ function applySubsystemBodyClass() {
  * @private
  */
 function initializeCONFIG() {
+    registerDataModels();
     CONFIG.Actor.documentClass = WarlockActor;
     CONFIG.Combat.documentClass = WarlockCombat;
     CONFIG.Item.documentClass = WarlockItem;

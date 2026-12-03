@@ -27,7 +27,8 @@ export class WarlockItem extends Item {
     /* ---------------------------------------------------------------------- */
 
     _createCareer() {
-        if (this.system.adventuringSkills === undefined) {
+        // The data model starts every career with an empty skill list.
+        if (!Object.keys(this.system.adventuringSkills ?? {}).length) {
             const skills = {};
             for (const skill of activeSkillKeys()) {
                 skills[skill] = {

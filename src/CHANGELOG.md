@@ -7,6 +7,33 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.5.15]
+### Changed
+- template.json is replaced by system data models (Foundry v14 deprecates
+  template.json and v16 removes it). Actor and item types are now declared
+  in system.json, with their rich-text fields listed, and each type has a
+  data model in `module/data/`. This clears the deprecation warning at
+  start-up.
+- The data models keep every field and default template.json had. They also
+  define two fields the template left out: the skill lists on characters and
+  careers, and vehicle notes.
+- Existing worlds need no action. Old data is converted as it loads:
+  - numbers saved as text become numbers;
+  - unreadable values fall back to their defaults instead of making the
+    actor or item fail to load;
+  - per-game skill lists from before 2.0.0 are flattened to the active game;
+  - pre-2.0.0 monster stamina, actions and descriptions move to their
+    current places;
+  - Warpstar! "Heavy" weapons become "Large".
+- Compendium entries no longer carry old derived data (dropdown choice lists,
+  copies of gear lists, an unused activeSystem field). No stored value
+  changed.
+
+### Fixed
+- New careers created in this version or later would have started with no
+  skills under the data models. Career creation now checks for an empty skill
+  list rather than a missing one.
+
 ## [2.5.14]
 ### Added (Wetwired etiquette, p27)
 - Wetwired character sheets have an Etiquette table on the Skills tab,

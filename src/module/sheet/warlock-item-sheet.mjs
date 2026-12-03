@@ -1,3 +1,4 @@
+import { cloneSystemData } from "../utils/clone.mjs";
 import { gameConfig } from "../config/systems.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -55,11 +56,7 @@ export class WarlockItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         // Templates read from context.data.system; use a copy so nothing
         // written here leaks into the live item data.
         const system = this.item.system;
-        context.data = {
-            system: (system instanceof foundry.abstract.DataModel)
-                ? system.toObject(false)
-                : foundry.utils.deepClone(system ?? {}),
-        };
+        context.data = { system: cloneSystemData(system) };
         context.item = this.item;
         context.gameConfig = gameConfig();
         context.owner = this.item.isOwner;

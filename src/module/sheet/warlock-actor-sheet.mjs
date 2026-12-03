@@ -1,3 +1,4 @@
+import { cloneSystemData } from "../utils/clone.mjs";
 import { activeGameId, gameConfig } from "../config/systems.mjs";
 import { Rolls } from "../utils/rolls.mjs";
 
@@ -122,8 +123,7 @@ export class WarlockActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
      * @returns {object}
      */
     static cloneSystemData(system) {
-        if (system instanceof foundry.abstract.DataModel) return system.toObject(false);
-        return foundry.utils.deepClone(system ?? {});
+        return cloneSystemData(system);
     }
 
     /**
